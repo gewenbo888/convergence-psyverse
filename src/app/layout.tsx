@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import { IBM_Plex_Serif, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import Script from "next/script";
+import { ConvProvider } from "@/lib/providers";
+import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
+import "./globals.css";
+
+const plexSerif = IBM_Plex_Serif({
+  subsets: ["latin"],
+  variable: "--font-plex-serif",
+  weight: ["300", "400", "500"],
+  display: "swap",
+});
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  variable: "--font-plex-sans",
+  weight: ["300", "400", "500", "600"],
+  display: "swap",
+});
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  variable: "--font-plex-mono",
+  weight: ["400", "500"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://convergence.psyverse.fun"),
+  title: "Convergence Atlas — convergent evolution across life, systems, and intelligence | 趋同图谱",
+  description:
+    "An atlas of convergent evolution. Same problem, same solution, independently. Eyes evolved 40+ times. Wings 4 times. The atlas extends past biology — into engineered systems, AI architectures, and human invention.",
+  keywords: [
+    "convergent evolution",
+    "convergence atlas",
+    "parallel evolution",
+    "analogous structures",
+    "eye evolution",
+    "wing evolution",
+    "echolocation convergence",
+    "biology technology parallels",
+    "趋同演化",
+    "趋同进化",
+    "独立起源",
+    "Psyverse",
+  ],
+  authors: [{ name: "Gewenbo", url: "https://psyverse.fun" }],
+  alternates: {
+    canonical: "/",
+    languages: { en: "/", "zh-CN": "/", "x-default": "/" },
+  },
+  openGraph: {
+    title: "Convergence Atlas — same problem, same solution, independently",
+    description:
+      "An atlas of how evolution finds the same answer twice. Or forty times.",
+    url: "https://convergence.psyverse.fun/",
+    siteName: "Convergence Atlas",
+    type: "website",
+    locale: "en_US",
+    alternateLocale: ["zh_CN"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Convergence Atlas — same problem, same solution, independently.",
+    description: "Eyes evolved 40+ times. Wings 4. Photosynthesis once.",
+  },
+  robots: { index: true, follow: true },
+  other: { "theme-color": "#0F1117" },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${plexSerif.variable} ${plexSans.variable} ${plexMono.variable}`}>
+      <body>
+        <ConvProvider>
+          <Nav />
+          {children}
+          <Footer />
+        </ConvProvider>
+        <Script
+          src="https://analytics-dashboard-two-blue.vercel.app/tracker.js"
+          strategy="afterInteractive"
+        />
+      </body>
+    </html>
+  );
+}
