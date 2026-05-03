@@ -50,6 +50,7 @@ export const metadata: Metadata = {
     languages: { en: "/", "zh-CN": "/", "x-default": "/" },
   },
   openGraph: {
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Convergence Atlas · 趋同图谱" }],
     title: "Convergence Atlas — same problem, same solution, independently",
     description:
       "An atlas of how evolution finds the same answer twice. Or forty times.",
@@ -60,6 +61,7 @@ export const metadata: Metadata = {
     alternateLocale: ["zh_CN"],
   },
   twitter: {
+    images: ["/twitter-image.png"],
     card: "summary_large_image",
     title: "Convergence Atlas — same problem, same solution, independently.",
     description: "Eyes evolved 40+ times. Wings 4. Photosynthesis once.",
