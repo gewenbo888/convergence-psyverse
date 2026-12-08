@@ -71,9 +71,44 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Convergence Atlas — 趋同图谱",
+    url: "https://convergence.psyverse.fun/",
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
+    inLanguage: ["en", "zh-CN"],
+    description:
+      "An atlas of convergent evolution across biological lineages, engineered systems, AI architectures, and human invention.",
+    author: {
+      "@type": "Person",
+      name: "Gewenbo",
+      url: "https://psyverse.fun",
+      sameAs: ["https://psyverse.fun/payment", "https://psyverse.fun/pay"],
+    },
+    isPartOf: { "@type": "WebSite", name: "Psyverse", url: "https://psyverse.fun/" },
+    relatedLink: [
+      "https://bluefruit.psyverse.fun/",
+      "https://ai-for-money.psyverse.fun/",
+      "https://aha.psyverse.fun/",
+      "https://architect.psyverse.fun/",
+      "https://chainmind.psyverse.fun/",
+      "https://ideaspace.psyverse.fun/",
+      "https://ledger.psyverse.fun/",
+      "https://psyverse.fun/pay",
+      "https://psyverse.fun/payment",
+    ],
+  };
+
   return (
     <html lang="en" className={`${plexSerif.variable} ${plexSans.variable} ${plexMono.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <ConvProvider>
           <Nav />
           {children}
