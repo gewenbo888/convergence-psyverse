@@ -48,6 +48,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
     languages: { en: "/", "zh-CN": "/", "x-default": "/" },
+    types: { "text/plain": "/llms.txt" },
   },
   openGraph: {
     images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Convergence Atlas · 趋同图谱" }],
@@ -92,13 +93,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     relatedLink: [
       "https://bluefruit.psyverse.fun/",
       "https://ai-for-money.psyverse.fun/",
+      "https://potential.psyverse.fun/",
+      "https://sovereignty.psyverse.fun/",
+      "https://meaning.psyverse.fun/",
+      "https://platforms.psyverse.fun/",
+      "https://psyverse-os.psyverse.fun/",
+      "https://genesis.psyverse.fun/",
       "https://aha.psyverse.fun/",
       "https://architect.psyverse.fun/",
       "https://chainmind.psyverse.fun/",
       "https://ideaspace.psyverse.fun/",
       "https://ledger.psyverse.fun/",
-      "https://psyverse.fun/pay",
-      "https://psyverse.fun/payment",
+      "https://psyverse.fun/atlas",
+      "https://psyverse.fun/pay?src=convergence-psyverse",
+      "https://psyverse.fun/payment?src=convergence-psyverse",
+      "https://psyverse.fun/payment.json",
     ],
   };
 
